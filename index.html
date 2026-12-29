@@ -275,34 +275,63 @@ header{z-index:3}
 }
 #desk.scanning #scope{pointer-events:none}#desk .signature{overflow:hidden}#desk .signature g:first-of-type{stroke-width:2.3}
 #desk.scanning #scope{pointer-events:auto;z-index:1}#desk #scanLabels button{z-index:5}#desk #lamp .switch:before{content:"";position:absolute;inset:-7px}#desk #lamp .switch{display:grid;place-items:center} @media(max-aspect-ratio:1/1){#desk:not(.fallback) header{top:max(env(safe-area-inset-top),var(--rail,2%))}#desk h1{width:35cqw}#desk .signature g:first-of-type{stroke-width:2.8}}
+
+/* Lettering applied to the steel crossbeam */
+#desk header h1,#desk header .tools,#desk header #lang button,#desk header #guide{background:none;border:0;box-shadow:none;border-radius:0;text-shadow:0 1px 1px #000;color:#d3cfc2}
+#desk header h1{justify-content:start;padding:0;width:auto}
+#desk header h1:before,#desk header h1:after,#desk header #lang button:after{display:none}
+#desk h1 strong{font:800 clamp(17px,2.32cqw,56px)/1 Arial,sans-serif;letter-spacing:.035em;transform:scaleX(.91);transform-origin:left;white-space:nowrap;opacity:.89;mask-image:repeating-linear-gradient(176deg,#000 0 3px,#000b 3px 3.7px,#000 4px 7px)}
+#desk header .tools{padding:0;gap:1cqw}
+#desk header #lang{gap:0;position:relative;font:500 clamp(11px,1.12cqw,22px) Arial,"Microsoft YaHei",sans-serif}
+#desk header #lang i{display:block;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:2.15em;height:.87em;font-style:normal;color:transparent;background:#08090a;box-shadow:0 1px 1px #fff4,inset 0 2px 3px #000;opacity:1;border-radius:2px;pointer-events:none}
+#desk header #lang i:after{content:"";position:absolute;top:-12%;left:4%;width:42%;height:120%;background:repeating-linear-gradient(90deg,#aa8249 0 1px,#edb567 1px 3px);border-radius:1px;box-shadow:0 1px 3px #000;transition:left .18s}
+#desk #lang:has(#en[aria-pressed=true]) i:after{left:54%}
+#desk header #lang button{width:4.2em;padding-right:1.13em;color:#a7a49d}
+#desk header #lang #en{padding:0 0 0 1.13em}
+#desk header #lang button:is(:hover,[aria-pressed=true]){color:#f3efe4}
+#desk header #guide{opacity:.75}
+#desk #lamp .switch{background:none;border:none;box-shadow:none;left:50%;top:86%;padding:0;width:16px;height:clamp(18px,2.35cqw,43px);transform:none;margin-left:-8px;background:linear-gradient(90deg,#4b3722,#c6a274,#251c14) center top/1.6px 80% no-repeat}
+#desk #lamp .switch svg{display:none}
+#desk #lamp .switch:after{content:"";width:5px;height:37%;background:linear-gradient(90deg,#3e2814,#d39549,#795528);box-shadow:0 1px 2px #060504;position:absolute;bottom:0;border-radius:2px}
+#desk #lamp:active .switch{translate:0 5px}
+#scope .dialFace{position:absolute;inset:0;width:100%;height:100%;fill:#bbecdc;font:500 12px Arial,"Microsoft YaHei",sans-serif;letter-spacing:1.35px;filter:drop-shadow(0 1px 1px #000)}
+#desk.clean .dialFace,#desk.closeup .dialFace{display:none}
+#desk #scope:hover .dialFace{fill:#fff}
+#desk #scanLabels button,#desk #scanLabels button.chosen{clip-path:none;background:none;box-shadow:none;backdrop-filter:none;border:0;min-width:48px;letter-spacing:.04em;text-shadow:0 1px 3px black,0 1px 8px black;font:500 clamp(14px,1.28cqw,24px) Arial,"Microsoft YaHei",sans-serif}
+#desk #scanLabels button.chosen:before{content:"•";margin-right:.3em}
+#desk #scanLabels button:hover{text-decoration:underline;text-underline-offset:5px}
+#desk #optics,#desk #optics button,#desk #observer,#desk #focusUI,#desk #focusUI button,#desk #observer button{background:transparent;border:0;box-shadow:none;backdrop-filter:none;color:#e4e0d6;filter:drop-shadow(0 1px 2px #000)}
+#desk #optics button span{display:none}
+#desk #optics button svg{color:inherit}
+#desk #optics button:hover,#desk #observer button:hover,#desk #focusUI button:hover{color:#fbbf73}
+#desk #gh b{font:700 max(12px,calc(.075 * var(--u))) Georgia,serif;letter-spacing:-.05em;color:#2e2518}
+#desk #bili b{font-weight:500;letter-spacing:.03em;color:#e0e6e4;text-shadow:0 1px 2px #151d22;mask-image:repeating-linear-gradient(#000 0 2px,#0008 2px 3px)}
+#desk .timepiece{font:400 max(15px,calc(.102 * var(--u)))/1 Consolas,monospace;letter-spacing:.13em;color:#b5e3dc;text-shadow:none;mask-image:repeating-linear-gradient(#000 0 2px,#0009 2px 3px)}
+#desk #readout{font-weight:400;text-shadow:none;color:#97c5c2}
+@media(max-width:500px){#desk header .tools{gap:0}#desk header #lang button{width:3.95em}#desk header h1 strong{font-size:5.25cqw}}
+#desk header #lang button[aria-pressed],#desk header #lang button:active{background:none;box-shadow:none;text-shadow:0 1px 2px #000}
+#desk header #lang i{z-index:1}
+#desk header h1 strong{font-weight:700;letter-spacing:.09em}
+#desk header{margin-top:min(.5cqw,1vh)}
+@media(max-aspect-ratio:1/1){#desk header{margin-top:4.8cqw}#desk header h1 strong{font-size:4.6cqw}}
+@media(max-height:480px) and (orientation:landscape){#desk header{margin-top:0}}
 </style></head>
 <body><noscript>KEWEI LI · <a href="https://github.com/l0K1ngg">GitHub ↗</a> · <a href="https://space.bilibili.com/20607571">Bilibili ↗</a></noscript>
 <main id="desk" class="boot">
 <div class="bootmark" role="status"><span>KEWEI LI</span><i></i><small>VALLEY &nbsp; RELAY</small></div>
 <section class="nographics" hidden id="nographics"><p data-t="静态视图 · 开启图形加速并使用支持 WebGL 2 的浏览器可体验实时场景。|Still view · Enable graphics acceleration in a WebGL 2 browser for the live scene."></p><nav><a href="https://github.com/l0K1ngg" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://space.bilibili.com/20607571" target="_blank" rel="noopener noreferrer">Bilibili ↗</a><span id="fallbackSong"></span><button id="fallbackPrev" data-t="上一首|Previous"></button><button id="fallbackNext" data-t="下一首|Next"></button><button id="listen" data-t="打开电台|Open radio"></button></nav></section>
-<canvas id=surface></canvas><canvas id=rain></canvas><header><h1 aria-label="KEWEI LI"><svg class="signature" viewBox="0 0 262 32" fill="none" stroke="currentColor" stroke-linejoin="bevel" aria-hidden="true">
-<title>KEWEI LI</title>
-<g stroke-width="1.72">
- <path d="M3 2v25m18-25L3 19m7-6 12 14"/>
- <path d="M59 3H43v23h16M43 14h12"/>
- <path d="M78 2l7 24 8-20 7 20 8-24"/>
- <path d="M146 3h-16v23h16m-16-12h12"/>
- <path d="M170 2v25M217 2v24h16M256 2v25"/>
-</g>
-<g stroke-width=".75" opacity=".65"><path d="M3 28v13M59 26v21M85 26v7M130 27v28M170 27v9M217 26v19M256 27v6"/></g>
-<path d="M169 1h2" stroke="#ffb568" stroke-width="1.5"/>
-</svg></h1><div class="tools">
+<canvas id=surface></canvas><canvas id=rain></canvas><header><h1 aria-label="KEWEI LI"><strong>KEWEI LI</strong></h1><div class="tools">
 <div id="lang" role="group" aria-label="Language"><button id="zh" lang="zh-CN">中文</button><i>/</i><button id="en" lang="en">EN</button></div>
 <button id="guide" data-label="操作提示|Controls" class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4 2.8q-1 .5-1 2m0 3v.1"/></svg></button>
 </div></header><nav id="optics"><button id="wipe" aria-pressed="false" data-label="雨刷 B|Wipers B"><svg viewBox="0 0 24 24"><path d="M2 8Q12 1 22 8L18 18Q12 15 6 18ZM12 21L6 9M5 11L8 8"/></svg><span data-t="雨刷|Wipe"></span></button><button id="view" data-label="切换机位 V|Change camera V"><svg viewBox="0 0 24 24"><path d="M3 9V4H8 M16 4H21V9 M3 15V20H8 M16 20H21V15 M8 12H16 M10 10L8 12L10 14 M14 10L16 12L14 14"/></svg><span data-t="机位|View"></span></button><button id="telescope" data-label="观察山谷 T|Observe valley T"><svg viewBox="0 0 24 24"><path d="M3 11L9 8L8 6L19 2L22 10L11 14L10 12L4 15ZM13 14L18 22M13 14L8 22"/></svg><span data-t="远眺|Explore"></span></button><button id="focus" data-label="近景 P|Close-ups P"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M10 7V13M7 10H13M14 14L21 21"/></svg><span data-t="近景|Detail"></span></button></nav>
 <nav id="observer" hidden><button id="zoomMinus" data-label="缩小|Zoom out">−</button><button id="zoomRatio" data-label="重置视野|Recenter">1.0×</button><button id="zoomPlus" data-label="放大|Zoom in">+</button></nav><div id="focusUI" hidden><button id="prevShot" data-label="上个近景|Previous shot">‹</button><span id="shotLabel"></span><button id="nextShot" data-label="下个近景|Next shot">›</button><button id="exitShot" data-label="退出近景|Exit close-up">×</button></div>
-<button id="scope" class="hot" data-label="雷达扫描 · G 查看近景|Radar scan · G for detail"><span class="readout" id="scanText"></span></button>
+<button id="scope" class="hot" data-label="雷达扫描 · G 查看近景|Radar scan · G for detail"><svg class="dialFace" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="arc7" d="M15 50a35 35 0 0 0 70 0"/></defs><text text-anchor="middle"><textPath href="#arc7" startOffset="50%" id="scanText"></textPath></text></svg></button>
 <button id="lamp" class="hot" data-label="切换夜景|Night mode"><span class="switch"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg></span></button>
 <button id="tower" class="hot" data-label="扫描信号|Scan signals"><i></i></button>
 <div id="scanLabels" hidden></div>
-<div id="mic" hidden></div><a id="plug" aria-label="GitHub" class="hot" href="https://github.com/l0K1ngg" target="_blank" rel="noopener noreferrer"></a><a id="gh" class="hot" href="https://github.com/l0K1ngg" target="_blank" rel="noopener noreferrer"><b>GitHub ↗</b><span class="hint">l0K1ngg ↗</span></a>
-<a id="bili" class="hot" href="https://space.bilibili.com/20607571" target="_blank" rel="noopener noreferrer"><b data-t="哔哩哔哩 ↗|Bilibili ↗"></b><span class="hint">UID 20607571 ↗</span></a>
-<div id="brand" aria-hidden="true"><span class="vu" id="vuL"></span>K E W E I &nbsp; F M<span class="vu" id="vuR"></span></div>
+<div id="mic" hidden></div><a id="plug" aria-label="GitHub" class="hot" href="https://github.com/l0K1ngg" target="_blank" rel="noopener noreferrer"></a><a id="gh" class="hot" href="https://github.com/l0K1ngg" target="_blank" rel="noopener noreferrer"><b>GitHub</b><span class="hint">l0K1ngg ↗</span></a>
+<a id="bili" class="hot" href="https://space.bilibili.com/20607571" target="_blank" rel="noopener noreferrer"><b data-t="哔哩哔哩|Bilibili"></b><span class="hint">UID 20607571 ↗</span></a>
+<div id="brand" aria-hidden="true"><span class="vu" id="vuL"></span>FM<span class="vu" id="vuR"></span></div>
 <button id="dial" class="hot"><svg viewBox="0 0 24 24"><path d="M12 2V12 M6.8 5.7a8.7 8.7 0 1 0 10.4 0"/></svg></button>
 <div id="tuner" class="hot"><span id="musicTitle" aria-live="polite"></span></div>
 <div id="track" class="hot"><span id="readout"></span></div>
@@ -377,7 +406,7 @@ document.addEventListener('keydown',enableMeters);
 function updateTrack(){
  const t=tracks[trackIndex];
  const state=!t?'ROLL   0.0°':off?tr('已关闭','OFF'):bad.size===tracks.length?tr('无法播放','UNAVAILABLE'):blocked?tr('点击启用','TAP TO START'):fmt(trackIndex+1)+' / '+fmt(tracks.length);
- $('musicTitle').textContent=t?.title||'KEWEI  /  STANDBY';
+ $('musicTitle').textContent=t?.title||'';
  $('musicTitle').title=t?.title||'';
  $('musicTitle').classList.toggle('longName',(t?.title||'').replace(/[^\x00-\x7F]/g,'xx').length>23);
  $('readout').textContent=state;
@@ -460,10 +489,10 @@ function scanUI(){
  speakLabel($('tower'),scanning?tr('关闭扫描','End scan'):tr('扫描信号','Scan signals'));
  if(!scanning)return;
  const points=mobile.matches?[[17,30],[37,40],[81,34],[45,25]]:[[23,27],[49,44],[78,30],[40,22]];
- const picks=[tr('雨幕','Rain'),tr('雪境','Snow'),tr('极光','Aurora'),tr('暮光','Sunset')];
+ const picks=[tr('雨','Rain'),tr('雪','Snow'),tr('极光','Aurora'),tr('暮光','Sunset')];
  picks.forEach((name,i)=>{
  let b=document.createElement('button');b.style.left=points[i][0]+'%';b.style.top=points[i][1]+'%';
- b.textContent=fmt(i+1)+'  '+name;b.classList.toggle('chosen',weather===i);b.setAttribute('aria-pressed',weather===i);
+ b.textContent=name;b.classList.toggle('chosen',weather===i);b.setAttribute('aria-pressed',weather===i);
  b.onclick=e=>{weather=i;night=i===2;save('weather',i);setScan(false);updateMode();ambience();if(!e.detail)$('tower').focus({preventScroll:true})};host.append(b)
  });updateTrack()
 }
@@ -506,6 +535,16 @@ function unavailable(){
 }
 window.addEventListener('error',()=>{if(desk.classList.contains('boot'))unavailable()},{once:true});
 window.addEventListener('load',()=>{if(!window.stationReady&&desk.classList.contains('boot'))setTimeout(()=>{if(desk.classList.contains('boot')&&!document.hidden)unavailable()},12000)});
+
+if(!tracks.length){
+ const screen=$('musicTitle');screen.classList.add('timepiece');
+ const updateClock=()=>{
+ const now=new Date(),value=[now.getHours(),now.getMinutes(),now.getSeconds()].map(fmt).join(':');
+ screen.textContent=value
+ };
+ updateClock();setInterval(updateClock,1000);
+ new MutationObserver(()=>{if(!screen.textContent)updateClock()}).observe(screen,{childList:true})
+}
 
 </script><script>
 // Geometry shared by the website and the Node.js GLB exporter.
