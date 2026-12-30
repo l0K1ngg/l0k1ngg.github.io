@@ -340,6 +340,16 @@ header{z-index:3}
 @media(orientation:landscape) and (max-height:580px){#weatherKeys{bottom:0}}
 #panel:has(#bio:not([hidden])){background:#191b1af5;border-radius:3px;border:1px solid #ffffff24}
 #panel:has(#bio:not([hidden])) #panelName:before{display:none}
+
+#antenna{position:fixed;z-index:15;top:max(env(safe-area-inset-top),12vh);left:50%;transform:translateX(-50%);width:min(375px,94vw);background:#101414;color:#e4e6dd;border-radius:13px 13px 3px 3px;box-shadow:0 8px 30px #0007}
+#stream iframe{display:block;border:none;width:100%;height:80px}
+.credit9,#sources9{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 10px;font-size:13px}
+.credit9 a{color:inherit;text-decoration:none;white-space:nowrap}
+#shut9{width:36px;height:36px;font-size:22px}
+#sources9{justify-content:start;padding:6px 0}
+#sources9 label{position:relative;cursor:pointer;border-bottom:1px solid #938777;padding:7px}
+#sources9 label:focus-within{outline:1px solid #fdb}
+#own9{opacity:0;inset:0;position:absolute;width:100%;cursor:pointer}
 </style></head>
 <body><noscript>KEWEI LI · <a href="https://github.com/l0K1ngg">GitHub ↗</a> · <a href="https://space.bilibili.com/20607571">Bilibili ↗</a></noscript>
 <main id="desk" class="boot">
@@ -365,12 +375,12 @@ header{z-index:3}
 <section id="bio" hidden><h2>KEWEI LI</h2><p id="intro" hidden></p><a id="codeLink" target="_blank" rel="noopener noreferrer">GitHub <span>l0K1ngg ↗</span></a><a id="videoLink" target="_blank" rel="noopener noreferrer">Bilibili <span>20607571 ↗</span></a></section><section id="help">
 <h2 data-t="山谷广播站|Valley Relay"></h2>
 <p data-t="底部四键或数字 1–4 选择雨、雪、极光、暮光。点名字查看个人资料。|Use the four keys or 1–4 for rain, snow, aurora and sunset. Select the name for the profile."></p>
-<p data-t="音乐自动循环。按电源键关闭或开启，左右键切歌。|Music loops automatically. Use the power button to switch it off or on and arrow keys to change tracks."></p>
+<p data-t="按电源键试听 Spotify，左右键切歌。手机可能需要再点播放。选择本机音频可播放带淡入淡出的 30 秒片段，文件仅在本页使用。|Power opens Spotify previews. Use arrows to change songs. Tap play again if needed. Local files play as 30-second clips with fades and stay on this device."></p>
 <p data-t="点顶灯开关舱灯。按 B 启动雨刷，或直接拖过玻璃。|Tap the lamp to toggle cabin lighting. Press B for wipers or drag on the glass."></p>
 <p data-t="橙色跳线通往 GitHub，显像管通往哔哩哔哩。|The orange patch cable opens GitHub. The TV opens Bilibili."></p>
 <p data-t="R 音乐开关　G 雷达　L 灯光|R Music power　G Radar　L Light"></p>
-<p data-t="拖动窗户移动视角，V 切换机位，W 查看网格。|Drag across the window to move. V changes camera, W toggles mesh view."></p><p data-t="按 P 进入近景，G 直达雷达，左右键切换，Esc 返回。|P for close-ups, G for radar. Use the arrows to navigate and Esc to return."></p><p data-t="T 远眺山谷，拖动取景，滚轮或双指缩放。点倍率回到中心。|T opens the telescope. Drag to pan, pinch or scroll to zoom. Tap the zoom value to reset."></p><button id="renderTier"></button><button id="motion"></button><button id="cleanToggle" data-t="沉浸模式 · H|Immersive view · H"></button></section></dialog>
-<audio id="audio" preload="none"></audio><script>
+<p data-t="拖动窗户移动视角，V 切换机位，W 查看网格。|Drag across the window to move. V changes camera, W toggles mesh view."></p><p data-t="按 P 进入近景，G 直达雷达，左右键切换，Esc 返回。|P for close-ups, G for radar. Use the arrows to navigate and Esc to return."></p><p data-t="T 远眺山谷，拖动取景，滚轮或双指缩放。点倍率回到中心。|T opens the telescope. Drag to pan, pinch or scroll to zoom. Tap the zoom value to reset."></p><div id="sources9"><label><span data-t="选择本机音乐|Choose local audio"></span><input id="own9" type="file" multiple accept="audio/*"></label><button id="back9">Spotify</button></div><button id="renderTier"></button><button id="motion"></button><button id="cleanToggle" data-t="沉浸模式 · H|Immersive view · H"></button></section></dialog>
+<aside id="antenna" hidden><div id="stream"></div><div class="credit9"><a id="songLink" target="_blank" rel="noopener noreferrer"></a><small id="signal9"></small><button id="shut9" data-label="关闭试听|Close preview">×</button></div></aside><audio id="audio" preload="none"></audio><script>
 // Paths relative to index.html. No third-party media requests.
 window.RELAY = {
   bio: {zh:'', en:''},
@@ -395,7 +405,7 @@ const volume=68,tr=(a,b)=>zh?a:b,pair=v=>tr(...v.split('|')),fmt=n=>String(n).pa
 const tracks=window.stationMusic||[],freq=()=>98;
 const bad=new Set();
 let off=get('musicOff','0')==='1',blocked=false,request=0,loaded=-1;
-audio.volume=.68;
+audio.volume=0;
 // Analyze the same-origin music only after the audio device has been unlocked.
 // Keep native playback for file URLs, where Web Audio cannot read other files.
 let soundEngine,analyser,bins,vuR=0,analyzing=false;
@@ -408,7 +418,7 @@ async function enableMeters(){
   await soundEngine.resume();
   if(soundEngine.state!=='running')return;
   const node=soundEngine.createAnalyser();node.fftSize=512;node.smoothingTimeConstant=.74;
-  const source=soundEngine.createMediaElementSource(audio);source.connect(soundEngine.destination);source.connect(node);
+  const source=soundEngine.createMediaElementSource(audio);envelope=soundEngine.createGain();envelope.gain.value=audio.volume;source.connect(envelope);envelope.connect(soundEngine.destination);envelope.connect(node);audio.volume=1;
   analyser=node;bins=new Uint8Array(node.frequencyBinCount);
  }catch{}finally{analyzing=false}
 }
@@ -429,6 +439,7 @@ document.addEventListener('pointerdown',enableMeters,{passive:true});
 document.addEventListener('keydown',enableMeters);
 
 function updateTrack(){
+ if(!tracks.length)return paintRadio();
  const t=tracks[trackIndex];
  const state=!t?'ROLL   0.0°':off?tr('已关闭','OFF'):bad.size===tracks.length?tr('无法播放','UNAVAILABLE'):blocked?tr('点击启用','TAP TO START'):fmt(trackIndex+1)+' / '+fmt(tracks.length);
  $('musicTitle').textContent=t?.title||'';
@@ -448,7 +459,7 @@ function updateTrack(){
 async function playSong(){
  if(off||!tracks.length||bad.size===tracks.length)return;
  const token=++request;blocked=false;
- if(loaded!==trackIndex){loaded=trackIndex;audio.src=tracks[trackIndex].src}
+ if(loaded!==trackIndex){loaded=trackIndex;if(envelope)envelope.gain.value=0;else audio.volume=0;audio.src=tracks[trackIndex].src}
  updateTrack();
  try{await audio.play();if(token===request){bad.clear();updateTrack()}}
  catch(err){
@@ -463,7 +474,7 @@ function skipBroken(){
  if(bad.size<tracks.length)step(1);else updateTrack()
 }
 function step(dir){
- if(!tracks.length)return;
+ if(!tracks.length)return radio(dir);
  off=false;save('musicOff','0');
  if(bad.size===tracks.length)bad.clear();
  do trackIndex=(trackIndex+dir+tracks.length)%tracks.length;while(bad.has(trackIndex));
@@ -471,9 +482,9 @@ function step(dir){
  playSong()
 }
 function toggleMusic(){
- if(!tracks.length)return;
+ if(!tracks.length)return radio();
  off=!(off||blocked||bad.size===tracks.length);save('musicOff',off?'1':'0');
- if(off){request++;audio.pause();updateTrack()}else{bad.clear();playSong()}
+ if(off){request++;audio.pause();audio.currentTime=0;updateTrack()}else{bad.clear();playSong()}
 }
 function activate(e){
  ambientStarted=true;ambience();
@@ -481,17 +492,17 @@ function activate(e){
 }
 audio.onended=()=>{if(!off)step(1)};audio.onerror=()=>{if(audio.error&&audio.currentSrc===audio.src)skipBroken()};
 audio.onplaying=audio.onpause=updateTrack;
-$('dial').onclick=$('listen').onclick=toggleMusic;
-$('next').onclick=$('fallbackNext').onclick=()=>step(1);
-$('play').onclick=$('fallbackPrev').onclick=()=>step(-1);
+$('dial').onclick=$('listen').onclick=()=>handoff(toggleMusic);
+$('next').onclick=$('fallbackNext').onclick=()=>handoff(()=>step(1));
+$('play').onclick=$('fallbackPrev').onclick=()=>handoff(()=>step(-1));
 document.addEventListener('click',activate,true);
 document.addEventListener('keydown',e=>{
  if(e.ctrlKey||e.metaKey||e.altKey||panel.open)return;
  const k=e.key.toLowerCase();
- if(k==='arrowleft'||k==='arrowright'){e.preventDefault();step(k==='arrowleft'?-1:1);return}
+ if(k==='arrowleft'||k==='arrowright'){e.preventDefault();handoff(()=>step(k==='arrowleft'?-1:1));return}
  activate(e);
  if(/^[1-4]$/.test(k)){chooseWeather(Number(k)-1);return}
- const action={l:()=>$('lamp').click(),r:toggleMusic,'?':()=>show()}[k];
+ const action={l:()=>$('lamp').click(),r:()=>handoff(toggleMusic),'?':()=>show()}[k];
  if(action){e.preventDefault();action()}
 });
 function show(page){
@@ -558,6 +569,107 @@ window.addEventListener('keydown',e=>{
  else if(on&&['?','s','p','g','t'].includes(k))cleanView(false)
 },true);
 
+// Load the official Spotify widget only on a deliberate radio action.
+const catalog=[
+ ["Don't Be So Serious","71yIq1YcohTp0t1auLoIxg","Low Roar"],
+ ["Bones","0C9X3O7dYZ36kTtyF4RDQi","Low Roar"],
+ ["Easy Way Out","00G1BtS8r791C63yZLVc0R","Low Roar"],
+ ["Ghost","5TgS4dcUAU8EEb506d8wAT","Au/Ra & Alan Walker"]
+];
+let radioOn=false,radioPlaying=false,controller=null,spotifyAPI=null,session=0,timeout9,previewTime=0;
+const uri9=()=>'spotify:track:'+catalog[trackIndex][1];
+function paintRadio(){
+ const [title,id,artist]=catalog[trackIndex];
+ $('musicTitle').textContent=title;
+ $('musicTitle').title=title+' · '+artist;
+ $('readout').textContent=radioOn?(radioPlaying?fmt(Math.floor(previewTime/1000))+' / 30':tr('试听','PREVIEW')):'SPOTIFY';
+ $('songLink').href='https://open.spotify.com/track/'+id;
+ $('songLink').textContent=artist+'  ↗';
+ $('fallbackSong').hidden=false;$('fallbackSong').textContent=title;
+ desk.classList.toggle('playing',radioPlaying);
+ for(const key of ['play','next','dial','listen','fallbackPrev','fallbackNext'])$(key).disabled=false;
+ for(const key of ['dial','listen']){
+ const label=radioOn?tr('关闭试听','Close preview'):tr('开启试听','Open preview');
+ speakLabel($(key),label);$(key).setAttribute('aria-pressed',String(radioOn));if(key==='listen')$(key).textContent=label
+ }
+}
+function loadSpotify(){
+ if(spotifyAPI)return spotifyAPI;
+ return spotifyAPI=new Promise((resolve,reject)=>{
+ window.onSpotifyIframeApiReady=resolve;
+ const script=document.createElement('script');script.src='https://open.spotify.com/embed/iframe-api/v1';
+ script.onerror=()=>{spotifyAPI=null;reject(new Error('Spotify'))};document.head.append(script)
+ })
+}
+function stopRadio(){
+ clearTimeout(tailTimer);tailTimer=0;
+ session++;clearTimeout(timeout9);radioPlaying=radioOn=false;previewTime=0;
+ try{controller?.destroy()}catch{}
+ controller=null;$('stream').replaceChildren();$('antenna').hidden=true;
+ if(!tracks.length)paintRadio()
+}
+async function radio(dir=0){
+ const close=radioOn&&!dir;stopRadio();if(close)return;
+ trackIndex=(trackIndex+dir+catalog.length)%catalog.length;
+ const run=session,uri=uri9();radioOn=true;paintRadio();
+ const place=document.createElement('div');$('stream').append(place);$('antenna').hidden=false;
+ const message=t=>{$('signal9').hidden=!t;$('signal9').textContent=t};
+ message(tr('连接 Spotify…','Connecting to Spotify…'));
+ const fail=()=>{if(run===session)message(tr('无法连接，点歌手名打开 Spotify','Unavailable · open artist link'))};
+ timeout9=setTimeout(fail,15500);
+ try{
+ const api=await loadSpotify();if(run!==session)return;
+ api.createController(place,{width:'100%',height:80,uri},c=>{
+ if(run!==session){c.destroy();return}
+ controller=c;
+ c.addListener('ready',()=>{if(run!==session)return;clearTimeout(timeout9);message('');c.play()});
+ c.addListener('playback_update',({data:d})=>{
+ if(run!==session||d.playingURI&&d.playingURI!==uri)return;
+ previewTime=d.position||0;
+ if(previewTime>=30000){stopRadio();return}
+ radioPlaying=!d.isPaused&&!d.isBuffering;paintRadio()
+ })
+ })
+ }catch{fail()}
+}
+$('shut9').onclick=()=>stopRadio();
+$('own9').onchange=e=>{
+ const files=Array.from(e.target.files);if(!files.length)return;
+ stopRadio();audio.pause();request++;loaded=-1;bad.clear();
+ for(const t of tracks)if(t.src.startsWith('blob:'))URL.revokeObjectURL(t.src);
+ tracks.splice(0,tracks.length,...files.map(f=>({title:f.name.replace(/\.[^.]+$/,''),src:URL.createObjectURL(f)})));
+ trackIndex=0;off=false;panel.close();enableMeters();playSong()
+};
+$('back9').onclick=()=>{
+ clearTimeout(tailTimer);request++;audio.pause();audio.removeAttribute('src');audio.load();loaded=-1;bad.clear();
+ for(const t of tracks)if(t.src.startsWith('blob:'))URL.revokeObjectURL(t.src);
+ tracks.length=0;trackIndex=0;panel.close();stopRadio()
+};
+// Local audio only. Each clip has independent, non-overlapping ramps.
+// Stop local audio gently before changing sources.
+let tailTimer=0;
+function handoff(action){
+ clearTimeout(tailTimer);
+ if(!tracks.length||audio.paused||!envelope){action();return}
+ clearTimeout(fadeTimer);
+ const t=soundEngine.currentTime,g=envelope.gain;
+ g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(0,t+.26);
+ tailTimer=setTimeout(()=>{tailTimer=0;action()},280)
+}
+let envelope=null,fadeTimer=0;
+function fadeLocal(){
+ clearTimeout(fadeTimer);
+ if(!tracks.length||audio.paused)return;
+ const t=audio.currentTime,end=Math.min(30,audio.duration||30),remain=end-t;
+ if(remain<=.018){audio.pause();if(!off)step(1);return}
+ const a=Math.min(1,t/1.6,remain/2.4),level=.68*(.5-.5*Math.cos(Math.PI*a));
+ if(envelope)envelope.gain.setTargetAtTime(level,soundEngine.currentTime,.012);
+ else audio.volume=level;
+ fadeTimer=setTimeout(fadeLocal,25)
+}
+audio.addEventListener('playing',fadeLocal);
+audio.addEventListener('seeked',fadeLocal);
+
 refresh();playSong();
 function unavailable(){
  desk.classList.remove('boot','closeup','clean');desk.classList.add('fallback');
@@ -566,15 +678,6 @@ function unavailable(){
 window.addEventListener('error',()=>{if(desk.classList.contains('boot'))unavailable()},{once:true});
 window.addEventListener('load',()=>{if(!window.stationReady&&desk.classList.contains('boot'))setTimeout(()=>{if(desk.classList.contains('boot')&&!document.hidden)unavailable()},12000)});
 
-if(!tracks.length){
- const screen=$('musicTitle');screen.classList.add('timepiece');
- const updateClock=()=>{
- const now=new Date(),value=[now.getHours(),now.getMinutes(),now.getSeconds()].map(fmt).join(':');
- screen.textContent=value
- };
- updateClock();setInterval(updateClock,1000);
- new MutationObserver(()=>{if(!screen.textContent)updateClock()}).observe(screen,{childList:true})
-}
 
 </script><script>
 // Geometry shared by the website and the Node.js GLB exporter.
@@ -3133,11 +3236,6 @@ function frame(now,resize=false){
 
  point('brand',[0,.212,1.034],1.15,.09);point('dial',[.586,.014,1.205],.33,.33);point('tuner',[-.204,.028,1.074],1.106,.251);point('play',[.135,-.265,1.118+keyZ[0]],.24,.15);point('next',[.405,-.265,1.118+keyZ[1]],.24,.15);point('track',[-.418,-.27,1.086],.71,.153);
  point('scope',[1.47,.674,.651],.493,.493,5);point('plug',[-1.63,-.018,1.19],.2,.21,1);point('gh',[-1.331,-.251,1.15],.469,.177,1);point('bili',[1.45,-.068,1.14],.76,.54,2);point('lamp',[0,1.85+roof,.54],.47,.29);if(detail===1)point('mic',[-1.318,.943,.69],.54,.28,3);else point('mic',[-1.40,.929,.712],.59,.32,3);
- if(!tracks.length){
-  const angle=(swellRig[0]*180/Math.PI).toFixed(1);
-  const txt='ROLL   '+(Number(angle)>0?'+':'')+angle+'°';
-  if($('readout').textContent!==txt)$('readout').textContent=txt
- }
  if(mob)desk.querySelector('header').style.setProperty('--rail',Math.max(6,project([0,1.85+roof,.54])[1]-Math.min(24,Math.max(17,w*.044))-6)+'px');desk.querySelector('header').style.setProperty('--drift',Math.max(-3,Math.min(3,swellRig[0]*110))+'px');let [bx,by]=offshore(beacon);
  ctx.clearRect(0,0,w,h);
  function glow(x,y,r,c){if(!(r>0)||r>1500)return;let a=ctx.createRadialGradient(x,y,0,x,y,r);a.addColorStop(0,c);a.addColorStop(.27,c.slice(0,7)+Math.floor(parseInt(c.slice(7),16)*.36).toString(16).padStart(2,'0'));a.addColorStop(1,c.slice(0,7)+'00');ctx.fillStyle=a;ctx.fillRect(x-r,y-r,2*r,2*r)}
