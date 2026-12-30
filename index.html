@@ -350,6 +350,39 @@ header{z-index:3}
 #sources9 label{position:relative;cursor:pointer;border-bottom:1px solid #938777;padding:7px}
 #sources9 label:focus-within{outline:1px solid #fdb}
 #own9{opacity:0;inset:0;position:absolute;width:100%;cursor:pointer}
+
+#desk #brand{display:none!important}
+#desk #tuner{pointer-events:auto;cursor:pointer;overflow:visible;box-shadow:none;position:absolute;isolation:isolate;border-radius:calc(.029 * var(--u));background:radial-gradient(ellipse at 45% 95%,#1b514c80,transparent 72%),linear-gradient(115deg,#102326,#08161a 55%,#102126);color:#b9e0cc;letter-spacing:.05em;text-shadow:0 0 5px #8af8cf59;font:500 calc(.04 * var(--u)) Consolas,monospace}
+#tuner .face11{position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 calc(var(--u)*.058) #020707,inset 0 1px 1px #99b2aa66;background:repeating-linear-gradient(transparent 0 2px,#02151848 2px 3px),linear-gradient(165deg,#ffffff13,transparent 43%),radial-gradient(ellipse at 20% -55%,#effaff24 0 51%,transparent 52%)}
+#desk #tuner #musicTitle{padding:0 3%;font:500 max(11px,calc(.069 * var(--u)))/1.15 Consolas,monospace;letter-spacing:-.025em;transform:translateY(-5%)}
+#desk #tuner #musicTitle.longName{font-size:max(10px,calc(.047 * var(--u)))}
+#dialScale{position:absolute;left:6%;right:6%;height:10%;bottom:13%;background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 10%) left bottom/100% 95% no-repeat,repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 2%) left bottom/100% 50% no-repeat;opacity:.68}
+#dialScale:after{content:"";position:absolute;left:var(--needle,18%);width:2px;height:150%;bottom:-18%;background:#ffaf56;box-shadow:0 0 4px #ffb143;transition:left .4s}
+#tubeBand{position:absolute;top:9%;left:6%;right:6%;display:flex;justify-content:space-between;font-size:max(7px,calc(.036 * var(--u)));color:#a1c3b4;letter-spacing:.12em}
+#tubeBand i{color:#ffbb74;font-style:normal}
+#desk #antenna{position:absolute;inset:0;width:auto;height:auto;transform:none;display:grid;place-items:center;border-radius:inherit;background:none;box-shadow:none;pointer-events:auto;cursor:default}
+#desk #antenna[hidden],#desk #signal9[hidden]{display:none}
+#stream{width:calc(100% - 8px);height:80px;box-shadow:0 0 0 2px #050909,0 0 5px #244844;border-radius:12px;background:#0a1113}
+#stream:empty{display:none}
+#signal9{position:absolute;color:#c0d9d2;font-size:clamp(10px,calc(.045 * var(--u)),16px);text-align:center;max-width:95%;pointer-events:none}
+#tuner:has(#antenna:not([hidden])) :is(#musicTitle,#tubeBand,#dialScale){visibility:hidden}
+#tuner:has(#antenna:not([hidden])) .face11{background:none;box-shadow:inset 0 1px #9cbdb266,inset 0 -1px #0a0f10}
+#desk #track{pointer-events:auto}
+#desk #track #songLink{position:absolute;inset:0;display:grid;place-items:center;color:#aed6cf;text-decoration:none;font:500 max(9px,calc(.049 * var(--u))) Consolas,monospace;letter-spacing:0;white-space:nowrap}
+#desk #track #songLink[hidden],#desk #track:has(#songLink:not([hidden])) #readout{display:none}
+#desk #track #songLink:hover{color:#ffd194}
+#desk .tubeOn #dial{color:#ffbc77}
+#desk.fallback #tuner{display:grid!important;visibility:visible!important;left:50%!important;top:19%!important;transform:translateX(-50%)!important;width:min(90vw,350px)!important;height:98px!important;--u:280px}
+#desk.fallback #tuner:has(#antenna[hidden]){display:none!important}
+#desk.fallback #tuner *{visibility:visible}
+#desk #tuner:focus-visible{outline:1px solid #c5edeb}
+
+#desk #shut9{display:none}
+#desk #antenna{padding:0;border:0;margin:0;max-width:none;backdrop-filter:none}
+#desk #stream{position:relative;z-index:2}
+#desk #stream:not(:has(iframe)){display:none}
+#desk.tubeOn #shut9{display:block;position:absolute;right:0;top:0;height:100%;width:23%;font:18px monospace;color:#ffc08c;background:transparent;border:0;cursor:pointer}
+#desk.tubeOn #track #songLink{right:23%}
 </style></head>
 <body><noscript>KEWEI LI · <a href="https://github.com/l0K1ngg">GitHub ↗</a> · <a href="https://space.bilibili.com/20607571">Bilibili ↗</a></noscript>
 <main id="desk" class="boot">
@@ -366,8 +399,8 @@ header{z-index:3}
 <a id="bili" class="hot" href="https://space.bilibili.com/20607571" target="_blank" rel="noopener noreferrer"><b data-t="哔哩哔哩|Bilibili"></b><span class="hint">UID 20607571 ↗</span></a>
 <div id="brand" aria-hidden="true"><span class="vu" id="vuL"></span>FM<span class="vu" id="vuR"></span></div>
 <button id="dial" class="hot"><svg viewBox="0 0 24 24"><path d="M12 2V12 M6.8 5.7a8.7 8.7 0 1 0 10.4 0"/></svg></button>
-<div id="tuner" class="hot"><span id="musicTitle" aria-live="polite"></span></div>
-<div id="track" class="hot"><span id="readout"></span></div>
+<div id="tuner" class="hot"><span id="musicTitle" aria-live="polite"></span><div id="tubeBand" aria-hidden="true"><span id="tubeIndex">FM 01</span><i>STEREO</i></div><span id="dialScale"></span><i class="face11"></i><aside id="antenna" hidden><small id="signal9"></small><div id="stream"></div></aside></div>
+<div id="track" class="hot"><span id="readout"></span><a id="songLink" target="_blank" rel="noopener noreferrer" hidden></a><button id="shut9" data-label="关闭试听|Close preview">×</button></div>
 <button id="play" class="hot" data-label="上一首|Previous"><svg viewBox="0 0 24 24"><path d="M22 4L12 12L22 20ZM12 4L2 12L12 20ZM2 4H4V20H2Z"/></svg></button><button id="next" class="hot" data-label="下一首|Next track"><svg viewBox="0 0 24 24"><path d="M2 5L11 12L2 19ZM11 5L20 12L11 19ZM20 5H22V19H20Z"/></svg></button>
 <button id="cleanExit" class="cleanExit" data-t="显示界面 · H|Show controls · H"></button><div id="notice" role="status" hidden></div>
 </main>
@@ -380,7 +413,7 @@ header{z-index:3}
 <p data-t="橙色跳线通往 GitHub，显像管通往哔哩哔哩。|The orange patch cable opens GitHub. The TV opens Bilibili."></p>
 <p data-t="R 音乐开关　G 雷达　L 灯光|R Music power　G Radar　L Light"></p>
 <p data-t="拖动窗户移动视角，V 切换机位，W 查看网格。|Drag across the window to move. V changes camera, W toggles mesh view."></p><p data-t="按 P 进入近景，G 直达雷达，左右键切换，Esc 返回。|P for close-ups, G for radar. Use the arrows to navigate and Esc to return."></p><p data-t="T 远眺山谷，拖动取景，滚轮或双指缩放。点倍率回到中心。|T opens the telescope. Drag to pan, pinch or scroll to zoom. Tap the zoom value to reset."></p><div id="sources9"><label><span data-t="选择本机音乐|Choose local audio"></span><input id="own9" type="file" multiple accept="audio/*"></label><button id="back9">Spotify</button></div><button id="renderTier"></button><button id="motion"></button><button id="cleanToggle" data-t="沉浸模式 · H|Immersive view · H"></button></section></dialog>
-<aside id="antenna" hidden><div id="stream"></div><div class="credit9"><a id="songLink" target="_blank" rel="noopener noreferrer"></a><small id="signal9"></small><button id="shut9" data-label="关闭试听|Close preview">×</button></div></aside><audio id="audio" preload="none"></audio><script>
+<audio id="audio" preload="none"></audio><script>
 // Paths relative to index.html. No third-party media requests.
 window.RELAY = {
   bio: {zh:'', en:''},
@@ -580,6 +613,9 @@ let radioOn=false,radioPlaying=false,controller=null,spotifyAPI=null,session=0,t
 const uri9=()=>'spotify:track:'+catalog[trackIndex][1];
 function paintRadio(){
  const [title,id,artist]=catalog[trackIndex];
+ $('songLink').hidden=!radioOn;desk.classList.toggle('tubeOn',radioOn);
+ $('tubeIndex').textContent='FM  0'+(trackIndex+1);
+ $('dialScale').style.setProperty('--needle',(18+trackIndex*21)+'%');
  $('musicTitle').textContent=title;
  $('musicTitle').title=title+' · '+artist;
  $('readout').textContent=radioOn?(radioPlaying?fmt(Math.floor(previewTime/1000))+' / 30':tr('试听','PREVIEW')):'SPOTIFY';
@@ -611,7 +647,7 @@ function stopRadio(){
 async function radio(dir=0){
  const close=radioOn&&!dir;stopRadio();if(close)return;
  trackIndex=(trackIndex+dir+catalog.length)%catalog.length;
- const run=session,uri=uri9();radioOn=true;paintRadio();
+ const run=session,uri=uri9();radioOn=true;desk.dispatchEvent(new Event('radiostart'));paintRadio();
  const place=document.createElement('div');$('stream').append(place);$('antenna').hidden=false;
  const message=t=>{$('signal9').hidden=!t;$('signal9').textContent=t};
  message(tr('连接 Spotify…','Connecting to Spotify…'));
@@ -678,6 +714,8 @@ function unavailable(){
 window.addEventListener('error',()=>{if(desk.classList.contains('boot'))unavailable()},{once:true});
 window.addEventListener('load',()=>{if(!window.stationReady&&desk.classList.contains('boot'))setTimeout(()=>{if(desk.classList.contains('boot')&&!document.hidden)unavailable()},12000)});
 
+
+$('tuner').onclick=()=>{if(!radioOn)$('dial').click()};
 
 </script><script>
 // Geometry shared by the website and the Node.js GLB exporter.
@@ -1111,17 +1149,26 @@ function unitCase(x,w,c){
  }
 }
 unitCase(0,1.83,0x928675);
-box(-.204,.022,1.033,1.18,.306,.029,0x51473f,1,.036);
-box(-.204,.022,1.048,1.157,.287,.033,0xb8a78b,1,.032);
-box(-.204,.022,1.056,1.136,.27,.029,0x120e0c,2,.027);
+// Nested chassis, anodized trim, compressed rubber seal, phosphor backing.
+const tx=-.219,ty=.048;
+for(const [z,w,h,d,c,m,r] of [
+ [1.035,1.217,.437,.03,0x302b27,1,.053],
+ [1.055,1.201,.421,.024,0xa6977f,1,.048],
+ [1.071,1.183,.404,.018,0x373431,1,.042],
+ [1.084,1.166,.388,.018,0x111719,2,.038],
+ [1.093,1.141,.361,.014,0x0d2229,2,.031]
+])box(tx,ty,z,w,h,d,c,m,r);
 flush();
-// Laminated display bezel with light pipes and etched calibration stops.
-for(let i=0;i<35;i++){
- let x=-.713+i*.030;
- box(x,-.081,1.076,.017,i%5?.004:.011,.004,i%5?0x295061:0x8be1f7,i%5?1:5)
+// Glass retaining bars sit proud of the recessed screen.
+for(const side of [-1,1]){
+ box(tx,ty+side*.188,1.109,1.109,.016,.041,0x2c2b28,1,.006);
+ box(tx,ty+side*.179,1.114,1.084,.003,.014,0x8a806e,1);
+ box(tx+side*.581,ty,1.107,.015,.308,.035,black,2,.006);
+ for(let i=-1;i<=1;i++)rod([tx+side*.581,ty+i*.128,1.124],[tx+side*.581,ty+i*.128,1.13],.0065,steel,1,8)
 }
-for(let side of [-1,1]){
- for(let j=0;j<5;j++)box(-.204+side*.53,.066-j*.022,1.076,.009,.011,.004,j===0?0xffb34f:0x69c3da,5)
+for(let i=-10;i<=10;i++){
+ const l=i%5?.006:.011;
+ box(tx+i*.049,ty-.186,1.131,.003,l,.003,i===0?0xffaa58:0x888279,1)
 }
 flush(8);
 for(let i=0;i<2;i++){
@@ -2216,11 +2263,11 @@ vec3 cabin(vec3 N,vec3 V,float m){
  result+=dark*vec3(.074,.665,.859)*exp(-abs(p.x)*1.1-abs(p.y-.2)*4.5)*.097;
  if(P.z>1.01&&P.z<1.22){
   if(abs(P.x)<.825){
-  vec2 q=P.xy-vec2(-.204,.022);
-  vec2 k=abs(q)-vec2(.568,.133);
+  vec2 q=P.xy-vec2(-.219,.048);
+  vec2 k=abs(q)-vec2(.573,.183);
   float halo=length(max(k,0.));
   result+=vec3(1.,.41,.053)*.055*exp(-halo*22.);
-  if(P.z>1.068&&P.z<1.072&&max(k.x,k.y)<0.){
+  if(P.z>1.098&&P.z<1.102&&max(k.x,k.y)<0.){
    result=vec3(.012,.055,.074)+vec3(.14,.67,.91)*(.16*exp(-abs(k.y)*42.)+.066*exp(-abs(k.x)*16.));
    result+=vec3(.15,.11,.07)*smoothstep(.055,.104,q.y)*(1.-smoothstep(.115,.126,q.y));
   }
@@ -2985,7 +3032,9 @@ let wire=false;document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||
 let detail=0,blend=0,lastDetail=0;
 const labelsZH=['全景','话筒','收音机','显像管','山谷','接线板','巡航艇','雷达'],labelsEN=['Overview','Microphone','Tuner','Monitor','Valley','Patchbay','Launch','Radar'];
 let frameUI=$('focusUI');
+desk.addEventListener('radiostart',()=>{if(detail&&detail!==2)switchShot(0)});
 function switchShot(v){
+ if(radioOn&&v&&v!==2)stopRadio();
  if(v===0){
   if(!detail)return;
   blend=0;detail=0;frameUI.hidden=true;desk.classList.remove('closeup');$('focus').focus({preventScroll:true})
@@ -3212,7 +3261,7 @@ function frame(now,resize=false){
  target=Math.max(-1.22,Math.min(1.22,target));ax+=(target-ax)*(quiet?1:Math.min(1,dt*6));ay+=(my-ay)*(quiet?1:1-Math.exp(-dt*7.5));
  if(Math.abs(target-ax)<.00015)ax=target;
  if(Math.abs(my-ay)<.00015)ay=my;
- const stillKey=[w,h,zoom,bearing,elevation,mx,my,view,detail,cabin,night,weather,zh,trackIndex,quiet,wire,tier,scanning,scanStart,reduced,dragging,desk.classList.contains('clean')].join('/');
+ const stillKey=[radioOn,w,h,zoom,bearing,elevation,mx,my,view,detail,cabin,night,weather,zh,trackIndex,quiet,wire,tier,scanning,scanStart,reduced,dragging,desk.classList.contains('clean')].join('/');
  if(quiet&&stillKey===cachedKey&&wipeLife<=0&&now-stillAt>500&&Math.abs(ax-target)<.0001)return;
  if(stillKey!==cachedKey){stillAt=now;if(quiet)feedTime=-10000;}
  cachedKey=stillKey;
@@ -3226,6 +3275,16 @@ function frame(now,resize=false){
  eye[0]+=swellRig[0]*.92;eye[1]+=swellRig[1]*.92;
  cam[2]+=.13*swellRig[1];
  [eye,yaw,cam]=compose(eye,yaw,cam,aspect,mob,dt,offsets);
+
+ if(radioOn){
+  const close=detail===2;
+  yaw=0;eye=[ax*.07+swellRig[0]*.45,(close?.23:1)+ay*.1+swellRig[1]*.5,close?2.59:3.6];
+  const depth=eye[2]-1.101;
+  const k=Math.max(246,close?Math.min((w-14)/1.85,(h-90)/.95):Math.max(Math.min(280,(w-12)/1.61),Math.min(w*.5/fx/depth,h*.72)));
+  const aimX=Math.min(-.024,w*.5/k-.822);
+  const centerY=close?h*.5-.10*k:Math.min(h*.5+(eye[1]-.048)*k-(mob?.22:.141)*k*depth,h-.49*k-26);
+  cam=[(aimX-eye[0])/depth,w*.5/(k*depth),(eye[1]-.048)/depth+(h*.5-centerY)/(k*depth)];
+ }
  cy=Math.cos(yaw);sy=Math.sin(yaw);scale=w*.5/cam[1];
  function project([x,y,z],g=0){if(mob)[x,y,z]=add([x,y,z],offsets[g]);let s=scale/((eye[2]-z)*cy-(x-eye[0])*sy);return [w/2+((x-eye[0])*cy+(eye[2]-z)*sy)*s-cam[0]*scale,h/2-(y-eye[1])*s-cam[2]*scale,s]}
  function offshore([x,y,z]){
@@ -3282,7 +3341,7 @@ function frame(now,resize=false){
   Object.assign(el.style,{display:'',left:'0',top:'0',width:a*s+'px',height:b*s+'px',transformOrigin:'0 0',transform:'matrix3d('+matrix.join(',')+')'})
  }
 
- point('brand',[0,.212,1.034],1.15,.09);point('dial',[.586,.014,1.205],.33,.33);point('tuner',[-.204,.028,1.074],1.106,.251);point('play',[.135,-.265,1.118+keyZ[0]],.24,.15);point('next',[.405,-.265,1.118+keyZ[1]],.24,.15);point('track',[-.418,-.27,1.086],.71,.153);
+ point('brand',[0,.212,1.034],1.15,.09);point('dial',[.586,.014,1.205],.33,.33);point('tuner',[-.219,.048,1.101],1.124,.35);point('play',[.135,-.265,1.118+keyZ[0]],.24,.15);point('next',[.405,-.265,1.118+keyZ[1]],.24,.15);point('track',[-.418,-.27,1.086],.71,.153);
  point('scope',[1.47,.674,.651],.493,.493,5);point('plug',[-1.63,-.018,1.19],.2,.21,1);point('gh',[-1.331,-.251,1.15],.469,.177,1);point('bili',[1.45,-.068,1.14],.76,.54,2);point('lamp',[0,1.85+roof,.54],.47,.29);if(detail===1)point('mic',[-1.318,.943,.69],.54,.28,3);else point('mic',[-1.40,.929,.712],.59,.32,3);
  if(mob)desk.querySelector('header').style.setProperty('--rail',Math.max(6,project([0,1.85+roof,.54])[1]-Math.min(24,Math.max(17,w*.044))-6)+'px');desk.querySelector('header').style.setProperty('--drift',Math.max(-3,Math.min(3,swellRig[0]*110))+'px');let [bx,by]=offshore(beacon);
  ctx.clearRect(0,0,w,h);
