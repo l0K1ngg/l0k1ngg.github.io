@@ -383,6 +383,8 @@ header{z-index:3}
 #desk #stream:not(:has(iframe)){display:none}
 #desk.tubeOn #shut9{display:block;position:absolute;right:0;top:0;height:100%;width:23%;font:18px monospace;color:#ffc08c;background:transparent;border:0;cursor:pointer}
 #desk.tubeOn #track #songLink{right:23%}
+
+#desk #antenna #stream{position:absolute;left:50%;top:50%;width:var(--player-width,97%);transform:translate(-50%,-50%) scale(var(--player-fit,1));transform-origin:center}
 </style></head>
 <body><noscript>KEWEI LI · <a href="https://github.com/l0K1ngg">GitHub ↗</a> · <a href="https://space.bilibili.com/20607571">Bilibili ↗</a></noscript>
 <main id="desk" class="boot">
@@ -647,7 +649,7 @@ function stopRadio(){
 async function radio(dir=0){
  const close=radioOn&&!dir;stopRadio();if(close)return;
  trackIndex=(trackIndex+dir+catalog.length)%catalog.length;
- const run=session,uri=uri9();radioOn=true;desk.dispatchEvent(new Event('radiostart'));paintRadio();
+ const run=session,uri=uri9();radioOn=true;paintRadio();
  const place=document.createElement('div');$('stream').append(place);$('antenna').hidden=false;
  const message=t=>{$('signal9').hidden=!t;$('signal9').textContent=t};
  message(tr('连接 Spotify…','Connecting to Spotify…'));
@@ -3032,7 +3034,7 @@ let wire=false;document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||
 let detail=0,blend=0,lastDetail=0;
 const labelsZH=['全景','话筒','收音机','显像管','山谷','接线板','巡航艇','雷达'],labelsEN=['Overview','Microphone','Tuner','Monitor','Valley','Patchbay','Launch','Radar'];
 let frameUI=$('focusUI');
-desk.addEventListener('radiostart',()=>{if(detail&&detail!==2)switchShot(0)});
+
 function switchShot(v){
  if(radioOn&&v&&v!==2)stopRadio();
  if(v===0){
@@ -3276,15 +3278,6 @@ function frame(now,resize=false){
  cam[2]+=.13*swellRig[1];
  [eye,yaw,cam]=compose(eye,yaw,cam,aspect,mob,dt,offsets);
 
- if(radioOn){
-  const close=detail===2;
-  yaw=0;eye=[ax*.07+swellRig[0]*.45,(close?.23:1)+ay*.1+swellRig[1]*.5,close?2.59:3.6];
-  const depth=eye[2]-1.101;
-  const k=Math.max(246,close?Math.min((w-14)/1.85,(h-90)/.95):Math.max(Math.min(280,(w-12)/1.61),Math.min(w*.5/fx/depth,h*.72)));
-  const aimX=Math.min(-.024,w*.5/k-.822);
-  const centerY=close?h*.5-.10*k:Math.min(h*.5+(eye[1]-.048)*k-(mob?.22:.141)*k*depth,h-.49*k-26);
-  cam=[(aimX-eye[0])/depth,w*.5/(k*depth),(eye[1]-.048)/depth+(h*.5-centerY)/(k*depth)];
- }
  cy=Math.cos(yaw);sy=Math.sin(yaw);scale=w*.5/cam[1];
  function project([x,y,z],g=0){if(mob)[x,y,z]=add([x,y,z],offsets[g]);let s=scale/((eye[2]-z)*cy-(x-eye[0])*sy);return [w/2+((x-eye[0])*cy+(eye[2]-z)*sy)*s-cam[0]*scale,h/2-(y-eye[1])*s-cam[2]*scale,s]}
  function offshore([x,y,z]){
@@ -3337,6 +3330,12 @@ function frame(now,resize=false){
   const skew=-sy*sl/(scale*s);
   const X=w*.5-cam[0]*scale,Y=h*.5-cam[2]*scale;
   const matrix=[(cy*sl/s+X*skew)*cs,Y*skew*cs-sn*sl/s,0,skew*cs,(cy*sl/s+X*skew)*sn,cs*sl/s+Y*skew*sn,0,skew*sn,0,0,1,0,left,top,0,1];
+  if(id==='tuner'){
+   // Fit the complete compact player to the projected glass without touching the camera.
+   const fit=Math.min(1,a*s*.974/268,b*s*.946/80);
+   el.style.setProperty('--player-fit',String(fit));
+   el.style.setProperty('--player-width',a*s*.974/fit+'px');
+  }
   el.style.setProperty('--u',s+'px');
   Object.assign(el.style,{display:'',left:'0',top:'0',width:a*s+'px',height:b*s+'px',transformOrigin:'0 0',transform:'matrix3d('+matrix.join(',')+')'})
  }
