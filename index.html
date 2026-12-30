@@ -315,21 +315,44 @@ header{z-index:3}
 #desk header{margin-top:min(.5cqw,1vh)}
 @media(max-aspect-ratio:1/1){#desk header{margin-top:4.8cqw}#desk header h1 strong{font-size:4.6cqw}}
 @media(max-height:480px) and (orientation:landscape){#desk header{margin-top:0}}
+
+#desk #profile{display:flex;align-items:center;color:inherit;pointer-events:auto;min-height:40px;gap:.25em;text-shadow:inherit}
+#profile svg{width:clamp(14px,1.45vw,24px);height:auto;fill:none;stroke:currentColor;stroke-width:1.6}
+#profile:hover svg{color:#f7b358}
+#desk.unlit #lamp:after{opacity:0}
+#desk.night:not(.unlit) #lamp:after{opacity:1}
+#weatherKeys{position:absolute;left:50%;transform:translateX(-50%);bottom:max(env(safe-area-inset-bottom),.4vh);display:flex;gap:3px;z-index:3}
+#weatherKeys button{display:flex;align-items:center;justify-content:center;gap:.56em;min-height:36px;padding:0 12px;color:#d5d3c9;position:relative;font:500 clamp(12px,1vw,18px) Arial,"Microsoft YaHei",sans-serif;text-shadow:0 1px 3px black}
+#weatherKeys svg{width:1.45em;height:1.45em;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 2px black)}
+#weatherKeys button[aria-pressed=true]{color:#ffbd6b}
+#weatherKeys button:hover{color:white}
+#weatherKeys button[aria-pressed=true]:after{content:'';width:13px;height:2px;background:currentColor;position:absolute;bottom:3px}
+#desk.closeup #weatherKeys,#desk.clean #weatherKeys,#desk #bio[hidden],#desk #help[hidden]{display:none}
+#desk #bio{padding:1.4em 0}
+#bio h2{font:700 clamp(25px,4vw,48px) Arial,sans-serif;letter-spacing:.05em;margin:.3em 0 .9em}
+#bio a{display:flex;justify-content:space-between;align-items:center;color:#e7e4da;padding:1em 0;border-top:1px solid #ffffff30;text-decoration:none;font:16px Arial}
+#bio a span{font:14px Consolas,monospace;color:#b4c6cb}
+#bio a:hover span{color:#ffbd6b}
+@media(max-width:1000px),(max-height:600px){#weatherKeys button span{display:none}#weatherKeys button{width:38px;padding:0}#weatherKeys{gap:0}}
+@media(orientation:portrait){#weatherKeys{left:2%;transform:none;bottom:max(env(safe-area-inset-bottom),1.4dvh)}#weatherKeys button span{display:none}#weatherKeys button{width:clamp(35px,10vw,48px);height:40px;padding:0}#weatherKeys{gap:0}#desk header #profile{gap:0;font-size:12px}}
+@media(max-height:580px) and (orientation:landscape),(min-aspect-ratio:2/1){#weatherKeys{left:auto;right:2%;transform:none;bottom:2vh}}@media(max-height:600px) and (orientation:portrait){#weatherKeys{top:15.5%;bottom:auto;right:1%;left:auto}#weatherKeys button{width:32px}}
+@media(orientation:portrait) and (min-aspect-ratio:7/12) and (min-height:601px){#weatherKeys{left:50%;transform:translateX(-50%);bottom:auto;top:15.8%}#weatherKeys button{width:40px}}
+@media(orientation:landscape) and (max-height:580px){#weatherKeys{bottom:0}}
+#panel:has(#bio:not([hidden])){background:#191b1af5;border-radius:3px;border:1px solid #ffffff24}
+#panel:has(#bio:not([hidden])) #panelName:before{display:none}
 </style></head>
 <body><noscript>KEWEI LI · <a href="https://github.com/l0K1ngg">GitHub ↗</a> · <a href="https://space.bilibili.com/20607571">Bilibili ↗</a></noscript>
 <main id="desk" class="boot">
 <div class="bootmark" role="status"><span>KEWEI LI</span><i></i><small>VALLEY &nbsp; RELAY</small></div>
 <section class="nographics" hidden id="nographics"><p data-t="静态视图 · 开启图形加速并使用支持 WebGL 2 的浏览器可体验实时场景。|Still view · Enable graphics acceleration in a WebGL 2 browser for the live scene."></p><nav><a href="https://github.com/l0K1ngg" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://space.bilibili.com/20607571" target="_blank" rel="noopener noreferrer">Bilibili ↗</a><span id="fallbackSong"></span><button id="fallbackPrev" data-t="上一首|Previous"></button><button id="fallbackNext" data-t="下一首|Next"></button><button id="listen" data-t="打开电台|Open radio"></button></nav></section>
-<canvas id=surface></canvas><canvas id=rain></canvas><header><h1 aria-label="KEWEI LI"><strong>KEWEI LI</strong></h1><div class="tools">
+<canvas id=surface></canvas><canvas id=rain></canvas><header><h1 aria-label="KEWEI LI"><button id="profile" data-label="KEWEI LI · 个人资料|KEWEI LI · Profile"><strong>KEWEI LI</strong><svg viewBox="0 0 20 20"><circle cx="10" cy="6" r="3.2"/><path d="M3 17a7 6 0 0 1 14 0Z"/></svg></button></h1><div class="tools">
 <div id="lang" role="group" aria-label="Language"><button id="zh" lang="zh-CN">中文</button><i>/</i><button id="en" lang="en">EN</button></div>
 <button id="guide" data-label="操作提示|Controls" class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4 2.8q-1 .5-1 2m0 3v.1"/></svg></button>
 </div></header><nav id="optics"><button id="wipe" aria-pressed="false" data-label="雨刷 B|Wipers B"><svg viewBox="0 0 24 24"><path d="M2 8Q12 1 22 8L18 18Q12 15 6 18ZM12 21L6 9M5 11L8 8"/></svg><span data-t="雨刷|Wipe"></span></button><button id="view" data-label="切换机位 V|Change camera V"><svg viewBox="0 0 24 24"><path d="M3 9V4H8 M16 4H21V9 M3 15V20H8 M16 20H21V15 M8 12H16 M10 10L8 12L10 14 M14 10L16 12L14 14"/></svg><span data-t="机位|View"></span></button><button id="telescope" data-label="观察山谷 T|Observe valley T"><svg viewBox="0 0 24 24"><path d="M3 11L9 8L8 6L19 2L22 10L11 14L10 12L4 15ZM13 14L18 22M13 14L8 22"/></svg><span data-t="远眺|Explore"></span></button><button id="focus" data-label="近景 P|Close-ups P"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M10 7V13M7 10H13M14 14L21 21"/></svg><span data-t="近景|Detail"></span></button></nav>
 <nav id="observer" hidden><button id="zoomMinus" data-label="缩小|Zoom out">−</button><button id="zoomRatio" data-label="重置视野|Recenter">1.0×</button><button id="zoomPlus" data-label="放大|Zoom in">+</button></nav><div id="focusUI" hidden><button id="prevShot" data-label="上个近景|Previous shot">‹</button><span id="shotLabel"></span><button id="nextShot" data-label="下个近景|Next shot">›</button><button id="exitShot" data-label="退出近景|Exit close-up">×</button></div>
-<button id="scope" class="hot" data-label="雷达扫描 · G 查看近景|Radar scan · G for detail"><svg class="dialFace" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="arc7" d="M15 50a35 35 0 0 0 70 0"/></defs><text text-anchor="middle"><textPath href="#arc7" startOffset="50%" id="scanText"></textPath></text></svg></button>
-<button id="lamp" class="hot" data-label="切换夜景|Night mode"><span class="switch"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg></span></button>
-<button id="tower" class="hot" data-label="扫描信号|Scan signals"><i></i></button>
-<div id="scanLabels" hidden></div>
-<div id="mic" hidden></div><a id="plug" aria-label="GitHub" class="hot" href="https://github.com/l0K1ngg" target="_blank" rel="noopener noreferrer"></a><a id="gh" class="hot" href="https://github.com/l0K1ngg" target="_blank" rel="noopener noreferrer"><b>GitHub</b><span class="hint">l0K1ngg ↗</span></a>
+<button id="scope" class="hot" data-label="雷达近景 G|Radar detail G"></button>
+<button id="lamp" class="hot" data-label="舱灯|Cabin lamp"><span class="switch"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg></span></button>
+<nav id="weatherKeys" data-label="天气|Weather"></nav><div id="mic" hidden></div><a id="plug" aria-label="GitHub" class="hot" href="https://github.com/l0K1ngg" target="_blank" rel="noopener noreferrer"></a><a id="gh" class="hot" href="https://github.com/l0K1ngg" target="_blank" rel="noopener noreferrer"><b>GitHub</b><span class="hint">l0K1ngg ↗</span></a>
 <a id="bili" class="hot" href="https://space.bilibili.com/20607571" target="_blank" rel="noopener noreferrer"><b data-t="哔哩哔哩|Bilibili"></b><span class="hint">UID 20607571 ↗</span></a>
 <div id="brand" aria-hidden="true"><span class="vu" id="vuL"></span>FM<span class="vu" id="vuR"></span></div>
 <button id="dial" class="hot"><svg viewBox="0 0 24 24"><path d="M12 2V12 M6.8 5.7a8.7 8.7 0 1 0 10.4 0"/></svg></button>
@@ -339,17 +362,18 @@ header{z-index:3}
 <button id="cleanExit" class="cleanExit" data-t="显示界面 · H|Show controls · H"></button><div id="notice" role="status" hidden></div>
 </main>
 <dialog id="panel" aria-labelledby="panelName"><div class="bar"><small id="panelName">KEWEI FM</small><button id="close" data-label="关闭|Close">×</button></div>
-<section id="help">
+<section id="bio" hidden><h2>KEWEI LI</h2><p id="intro" hidden></p><a id="codeLink" target="_blank" rel="noopener noreferrer">GitHub <span>l0K1ngg ↗</span></a><a id="videoLink" target="_blank" rel="noopener noreferrer">Bilibili <span>20607571 ↗</span></a></section><section id="help">
 <h2 data-t="山谷广播站|Valley Relay"></h2>
-<p data-t="点击山顶信标扫描山谷，选择雨幕、雪境、极光或暮光。|Scan the ridge beacon to choose rain, snow, aurora or sunset."></p>
+<p data-t="底部四键或数字 1–4 选择雨、雪、极光、暮光。点名字查看个人资料。|Use the four keys or 1–4 for rain, snow, aurora and sunset. Select the name for the profile."></p>
 <p data-t="音乐自动循环。按电源键关闭或开启，左右键切歌。|Music loops automatically. Use the power button to switch it off or on and arrow keys to change tracks."></p>
-<p data-t="点顶灯切换昼夜。按 B 启动雨刷，或直接拖过玻璃。|Tap the ceiling lamp for night mode. Press B for wipers or drag on the glass."></p>
+<p data-t="点顶灯开关舱灯。按 B 启动雨刷，或直接拖过玻璃。|Tap the lamp to toggle cabin lighting. Press B for wipers or drag on the glass."></p>
 <p data-t="橙色跳线通往 GitHub，显像管通往哔哩哔哩。|The orange patch cable opens GitHub. The TV opens Bilibili."></p>
-<p data-t="R 音乐开关　S 扫描　L 灯光|R Music power　S Scan　L Light"></p>
+<p data-t="R 音乐开关　G 雷达　L 灯光|R Music power　G Radar　L Light"></p>
 <p data-t="拖动窗户移动视角，V 切换机位，W 查看网格。|Drag across the window to move. V changes camera, W toggles mesh view."></p><p data-t="按 P 进入近景，G 直达雷达，左右键切换，Esc 返回。|P for close-ups, G for radar. Use the arrows to navigate and Esc to return."></p><p data-t="T 远眺山谷，拖动取景，滚轮或双指缩放。点倍率回到中心。|T opens the telescope. Drag to pan, pinch or scroll to zoom. Tap the zoom value to reset."></p><button id="renderTier"></button><button id="motion"></button><button id="cleanToggle" data-t="沉浸模式 · H|Immersive view · H"></button></section></dialog>
 <audio id="audio" preload="none"></audio><script>
 // Paths relative to index.html. No third-party media requests.
 window.RELAY = {
+  bio: {zh:'', en:''},
   github: 'https://github.com/l0K1ngg',
   bilibili: 'https://space.bilibili.com/20607571',
   // The playlist is generated in music/index.js.
@@ -365,6 +389,7 @@ const $=s=>document.getElementById(s), cfg=window.RELAY, desk=$('desk'), audio=$
 const get=(k,d)=>{try{return localStorage.getItem('relay-'+k)??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem('relay-'+k,v)}catch{}};
 let zh=get('lang',navigator.language.startsWith('zh')?'zh':'en')==='zh',night=get('night','0')==='1',quiet=get('quiet',matchMedia('(prefers-reduced-motion: reduce)').matches?'1':'0')==='1';
 let weather=Math.min(3,Math.max(0,Number(get('weather','0'))||0)),ambientStarted=false;
+let cabin=get('cabin','1')==='1';night=weather===2;
 let vuL=0,scanning=false,trackIndex=0,scanStart=0,timer,muted=false;
 const volume=68,tr=(a,b)=>zh?a:b,pair=v=>tr(...v.split('|')),fmt=n=>String(n).padStart(2,'0');
 const tracks=window.stationMusic||[],freq=()=>98;
@@ -465,11 +490,19 @@ document.addEventListener('keydown',e=>{
  const k=e.key.toLowerCase();
  if(k==='arrowleft'||k==='arrowright'){e.preventDefault();step(k==='arrowleft'?-1:1);return}
  activate(e);
- const action={s:()=>$('tower').click(),l:()=>$('lamp').click(),r:toggleMusic,escape:()=>{if(scanning)setScan(false)},'?':()=>show()}[k];
+ if(/^[1-4]$/.test(k)){chooseWeather(Number(k)-1);return}
+ const action={l:()=>$('lamp').click(),r:toggleMusic,'?':()=>show()}[k];
  if(action){e.preventDefault();action()}
 });
-function show(){ $('panelName').textContent=tr('操作指南','CONTROLS');if(!panel.open)panel.showModal()}
-
+function show(page){
+ const personal=page==='profile';
+ $('help').hidden=personal;$('bio').hidden=!personal;
+ $('panelName').textContent=personal?tr('个人资料','Profile'):tr('操作指南','Controls');
+ $('intro').textContent=cfg.bio[zh?'zh':'en']||'';$('intro').hidden=!$('intro').textContent;
+ if(!panel.open)panel.showModal()
+}
+$('codeLink').href=cfg.github;$('videoLink').href=cfg.bilibili;
+$('profile').onclick=()=>show('profile');
 $('gh').href=$('plug').href=cfg.github;$('bili').href=cfg.bilibili;
 const safeLinks=$('nographics').querySelectorAll('a');safeLinks[0].href=cfg.github;safeLinks[1].href=cfg.bilibili;
 const fx={};for(const [key,path] of Object.entries(cfg.fx||{})){if(!path)continue;let el=new Audio(path);el.preload='none';el.loop=['rain','snow','aurora'].includes(key);fx[key]=el}
@@ -477,29 +510,26 @@ function ambience(){if(!ambientStarted)return;const current=['rain','snow','auro
 function effect(key){let el=fx[key];if(!el||muted)return;el.volume=volume/100*(el.loop?.24:.46);if(!el.loop)el.currentTime=0;el.play().catch(()=>{})}
 function notice(s){clearTimeout(timer);$('notice').hidden=false;$('notice').textContent=s;timer=setTimeout(()=>$('notice').hidden=true,2400)}
 function speakLabel(el,txt){el.title=txt;el.setAttribute('aria-label',txt)}
-function updateMode(){desk.dataset.weather=weather;desk.classList.toggle('night',night);desk.classList.toggle('quiet',quiet);$('lamp').setAttribute('aria-pressed',night);speakLabel($('lamp'),night?tr('切换日景','Day mode'):tr('切换夜景','Night mode'));$('motion').textContent=quiet?tr('开启动态效果','Enable motion'):tr('减少动态效果','Reduce motion');save('night',night?1:0)}
+function updateMode(){desk.dataset.weather=weather;desk.classList.toggle('night',night);desk.classList.toggle('quiet',quiet);desk.classList.toggle('unlit',!cabin);$('lamp').setAttribute('aria-pressed',cabin);speakLabel($('lamp'),cabin?tr('关闭舱灯','Switch cabin light off'):tr('打开舱灯','Switch cabin light on'));$('motion').textContent=quiet?tr('开启动态效果','Enable motion'):tr('减少动态效果','Reduce motion');save('night',night?1:0)}
 function refresh(){
  document.title=zh?'KEWEI LI · 山谷广播站':'KEWEI LI · Valley Relay';
  document.documentElement.lang=zh?'zh-CN':'en';$('zh').setAttribute('aria-pressed',zh);$('en').setAttribute('aria-pressed',!zh);document.querySelectorAll('[data-t]').forEach(b=>b.textContent=pair(b.dataset.t));document.querySelectorAll('[data-label]').forEach(b=>speakLabel(b,pair(b.dataset.label)));
  updateMode();updateTrack();scanUI()
 }
-function scanUI(){
- const host=$('scanLabels');host.replaceChildren();host.hidden=!scanning;desk.classList.toggle('scanning',scanning);$('tower').setAttribute('aria-pressed',scanning);
- $('scanText').textContent=scanning?tr('返回','Return'):tr('扫描','Scan');
- speakLabel($('tower'),scanning?tr('关闭扫描','End scan'):tr('扫描信号','Scan signals'));
- if(!scanning)return;
- const points=mobile.matches?[[17,30],[37,40],[81,34],[45,25]]:[[23,27],[49,44],[78,30],[40,22]];
- const picks=[tr('雨','Rain'),tr('雪','Snow'),tr('极光','Aurora'),tr('暮光','Sunset')];
- picks.forEach((name,i)=>{
- let b=document.createElement('button');b.style.left=points[i][0]+'%';b.style.top=points[i][1]+'%';
- b.textContent=name;b.classList.toggle('chosen',weather===i);b.setAttribute('aria-pressed',weather===i);
- b.onclick=e=>{weather=i;night=i===2;save('weather',i);setScan(false);updateMode();ambience();if(!e.detail)$('tower').focus({preventScroll:true})};host.append(b)
- });updateTrack()
+function chooseWeather(i){
+ weather=i;night=i===2;save('weather',i);effect('switch');updateMode();ambience();scanUI()
 }
-function setScan(on){if(on)desk.classList.remove("clean");scanning=on;if(on)scanStart=performance.now();effect(on?'scan':'switch');scanUI()}
+function scanUI(){
+ const keys=$('weatherKeys');
+ const paths=['M5 11a4 4 0 1 1 2-8a6 6 0 0 1 11 3a3 3 0 1 1 0 6H5M7 15l-2 4m8-4-2 5m8-5-2 4','M12 2v20M3 7l18 10M3 17 21 7M9 4l3 3 3-3M9 20l3-3 3 3M4 11l3-2-1-4M20 13l-3 2 1 4M4 13l3 2-1 4M20 11l-3-2 1-4','M2 16C7 16 7 4 12 4S15 14 22 6M2 21C8 21 9 9 12 9S16 19 22 11M7 17v3m4-7v4m4-2v5m4-5v2','M2 16h20M5 20h14M6 16a6 6 0 0 1 12 0M12 3v3M3 7l2 2M21 7l-2 2'];
+ [tr('雨','Rain'),tr('雪','Snow'),tr('极光','Aurora'),tr('暮光','Sunset')].forEach((name,i)=>{
+ let b=keys.children[i];
+ if(!b){b=document.createElement('button');b.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[i]+'"/></svg><span></span>';b.onclick=()=>chooseWeather(i);keys.append(b)}
+ b.lastChild.textContent=name;speakLabel(b,name+' · '+(i+1));b.setAttribute('aria-pressed',weather===i)
+ })
+}
 $('lang').onclick=e=>{zh=e.target.id==='zh'?true:e.target.id==='en'?false:!zh;save('lang',zh?'zh':'en');refresh()};
-$('lamp').onclick=()=>{night=!night;if(!night&&weather===2){weather=0;save('weather',0);ambience();scanUI()}effect('power');updateMode()};
-$('tower').onclick=()=>setScan(!scanning);
+$('lamp').onclick=()=>{cabin=!cabin;save('cabin',cabin?1:0);effect('power');updateMode()};
 $('guide').onclick=()=>show('help');$('close').onclick=()=>panel.close();
 panel.addEventListener('click',e=>{if(e.target===panel){const r=panel.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY>r.bottom||e.clientY<r.top)panel.close()}});
 $('motion').onclick=()=>{quiet=!quiet;save('quiet',quiet?1:0);updateMode()};
@@ -513,7 +543,7 @@ function wake(){
 }
 function cleanView(on){if(desk.classList.contains('fallback'))return;
  if(panel.open)panel.close();
- if(scanning)setScan(false);
+ ;
  desk.classList.toggle('clean',on);
  if(on)wake();else desk.classList.remove('awake')
 }
@@ -1573,7 +1603,7 @@ attach(gl.FRAGMENT_SHADER,`in vec3 p,n;in vec3 localPoint;uniform float launch;
 in vec4 c;
 out vec4 pixel;
 uniform vec3 eye;
-uniform float tm,dark,snow,aurora,scan,mirrored,quality,dusk;
+uniform float cabinOn,tm,dark,snow,aurora,scan,mirrored,quality,dusk;
 uniform highp sampler2D tex,mirrorTex,labels,videoFeed,shoreTex;uniform float transmit;uniform vec2 deckShift;uniform float level;
 uniform highp sampler2DShadow sunDepth,lampDepth;
 uniform vec2 resolution;
@@ -1926,7 +1956,7 @@ vec3 cabin(vec3 N,vec3 V,float m){
   return col*(v+.067*noise2(q.xy*47.)+.22*dark);
  }
  if(p.z>0.&&col.b>col.r+.12)return col*(.82+.16*sin(4.*p.y+tm*.9)+.38*level);
- if(p.y>1.7&&p.z>0.)return mix(vec3(1.,.91,.649),vec3(.14,.098,.049),dark);
+ if(p.y>1.7&&p.z>0.)return mix(vec3(1.,.91,.649),vec3(.14,.118,.089),1.-cabinOn);
  return col*(.96+.04*sin(tm*3.));
  }
  if(p.z< -3.){
@@ -1986,7 +2016,7 @@ vec3 cabin(vec3 N,vec3 V,float m){
  float ao=1.;
  if(P.z<1.05&&P.z>.9)ao*=.43+.57*smoothstep(.172,.242,length(P.xy-vec2(.6,-.02)));
  if(p.y<-.49&&m>3.5)ao*=.32+.68*smoothstep(1.,1.38,p.z);
- vec3 warm=vec3(1.,.619,.337)*(1.-.74*dark);
+ vec3 warm=vec3(1.,.619,.337)*cabinOn;
  vec3 cool=mix(vec3(.652,.81,1.),vec3(1.,.573,.305),dusk)*(1.-.54*dark);
  float lampShadow=shadowLamp(p+N*.0015);
  float skyPower=max(0.,dot(N,normalize(vec3(-.28,.53,-.7))));
@@ -2272,7 +2302,7 @@ gl.bindFramebuffer(gl.FRAMEBUFFER,null);
 let paneStamp='',paneLast=-1e4;
 function paneReflection(now,eye,cam,yaw,aspect,mob,offsets,roof){
  if(reduced||wire||detail)return;
- let stamp=[...eye,...cam,yaw,w,h,night,weather,mob,roof].map(t=>Math.round(t*160)).join('/');
+ let stamp=[...eye,...cam,yaw,w,h,cabin,night,weather,mob,roof].map(t=>Math.round(t*160)).join('/');
  if((stamp===paneStamp&&now-paneLast<640)||(paneStamp&&now-paneLast<43&&!quiet))return;
  paneLast=now;paneStamp=stamp;
  gl.bindFramebuffer(gl.FRAMEBUFFER,glassFBO);gl.viewport(0,0,gw,gh);
@@ -2280,7 +2310,7 @@ function paneReflection(now,eye,cam,yaw,aspect,mob,offsets,roof){
  gl.uniform3fv(un('eye'),[eye[0],eye[1],-eye[2]+.01]);gl.uniform3fv(un('cam'),cam);
  gl.uniform2f(un('resolution'),gw,gh);
  float('reflectCabin',1);float('yaw',yaw);float('aspect',aspect);float('mirrored',0);
- float('tm',clock);float('dark',dim);float('dusk',sunset);float('scan',0);
+ float('tm',clock);float('dark',dim);float('cabinOn',+cabin);float('dusk',sunset);float('scan',0);
  float('tag',0);float('turn',0);float('blade',0);float('launch',0);gl.uniform4f(un('gull'),0,0,0,0);gl.uniform4f(un('rotor'),0,0,0,0);
  for(let {id,count,group,exterior} of batches){
   if(exterior||group>=18||group===4)continue;
@@ -2316,7 +2346,7 @@ function orientBatch(group){
  float('launch',+(group===12))
 }
 function broadcast(now){
- const state=[weather,night,scanning].join('.');
+ const state=[weather,cabin,night,scanning].join('.');
  if(detail===1||detail===4||detail===6)return;
  if(now-feedTime<(reduced?389:detail===3?85:214)&&lastWeather===state)return;
  feedTime=now;lastWeather=state;
@@ -2329,7 +2359,7 @@ function broadcast(now){
  gl.uniform3fv(un('offset'),[0,0,0]);gl.uniform2f(un('deckShift'),0,0);
  float('aspect',feedW/feedH);float('yaw',0);float('tag',0);float('turn',0);
  float('mirrored',0);float('transmit',1);float('tm',clock);
- float('dark',dim);float('snow',snowBlend);float('aurora',polarBlend);float('dusk',sunset);
+ float('dark',dim);float('cabinOn',+cabin);float('snow',snowBlend);float('aurora',polarBlend);float('dusk',sunset);
  float('quality',.5);float('scan',0);
  for(let {id,count,group,exterior} of batches){
   if(!exterior||group===12||group>=20)continue;orientBatch(group);
@@ -2561,7 +2591,7 @@ out vec2 uv;
 void main(){uv=vec2(gl_VertexID==1?2.:0.,gl_VertexID==2?2.:0.);gl_Position=vec4(uv*2.-1.,0.,1.);}
 `,`
 in vec2 uv;
-uniform highp sampler2D scene,depthMap,marks,noiseTex,bloomTex,paneTex;uniform float paneStrength;
+uniform highp sampler2D scene,depthMap,marks,noiseTex,bloomTex,paneTex;uniform float paneStrength,cabinOn;
 uniform vec3 eye,cam;
 uniform float yaw,aspect,tm,nightfall,mode,wireview,quality,roof;
 uniform vec2 res;uniform float focal,aperture,iceWeight,polarWeight;
@@ -2711,7 +2741,7 @@ void main(){
   ghost=(echo+.32*second)*haze;
   vec2 lampUV=pos-vec2(-.012,1.722+roof*.81);
   float bloom=exp(-length(lampUV*vec2(.72,1.))*4.8);
-  ghost+=vec3(1.,.61,.247)*bloom*(.43+.57*mist)*.216*(1.-nightfall);
+  ghost+=vec3(1.,.61,.247)*bloom*(.43+.57*mist)*.216*cabinOn;
  }
  screen+=warp;
  droplet=wet*(bump.z+.17*max(0.,rivulet-.735)+max(0.,mist-.53)*border*.38);
@@ -2769,7 +2799,7 @@ function finishFrame(eye,cam,yaw,aspect,dt,roof){
  const u=k=>gl.getUniformLocation(finalPass,k);
  for(let [k,v] of Object.entries({scene:4,depthMap:5,noiseTex:0,marks:6,bloomTex:9,paneTex:12}))gl.uniform1i(u(k),v);
  gl.uniform1f(u('paneStrength'),reduced||wire||detail?0:1);gl.uniform2f(u('res'),cv.width,cv.height);gl.uniform3fv(u('eye'),eye);gl.uniform3fv(u('cam'),cam);
- for(let [k,v] of Object.entries({yaw,aspect,roof,focal,aperture,iceWeight:snowBlend,polarWeight:weather===3?1:polarBlend,quality:reduced?.5:1,tm:clock,nightfall:dim,mode:weather,wireview:+wire}))gl.uniform1f(u(k),v);
+ for(let [k,v] of Object.entries({yaw,aspect,roof,focal,aperture,iceWeight:snowBlend,polarWeight:weather===3?1:polarBlend,quality:reduced?.5:1,tm:clock,nightfall:dim,cabinOn:+cabin,mode:weather,wireview:+wire}))gl.uniform1f(u(k),v);
  gl.drawArrays(gl.TRIANGLES,0,3);
  gl.useProgram(P);gl.enable(gl.DEPTH_TEST)
 }
@@ -2809,7 +2839,7 @@ function switchShot(v){
   if(!detail)return;
   blend=0;detail=0;frameUI.hidden=true;desk.classList.remove('closeup');$('focus').focus({preventScroll:true})
  }else{
-  if(scanning)setScan(false);
+  
   const initial=!detail;detail=(v+6)%7+1;lastDetail=detail;blend=initial?0:1;frameUI.hidden=false;desk.classList.add('closeup');
   $('shotLabel').textContent=fmt(detail)+'  /  '+(zh?labelsZH:labelsEN)[detail];
   if(initial)$('exitShot').focus({preventScroll:true})
@@ -2823,7 +2853,7 @@ function switchShot(v){
  pointers.clear();grab=null;dragging=false;recenter();zoom=1;bearing=elevation=0;
  mx=my=0;ax=ay=0;view=0
 }
-$('scope').onclick=()=>{if(detail)switchShot(0);setScan(!scanning)};
+$('scope').onclick=()=>switchShot(detail===7?0:7);
 $('focus').onclick=()=>switchShot(1);
 $('prevShot').onclick=()=>switchShot(detail===1?7:detail-1);
 $('nextShot').onclick=()=>switchShot(detail+1);
@@ -3031,7 +3061,7 @@ function frame(now,resize=false){
  target=Math.max(-1.22,Math.min(1.22,target));ax+=(target-ax)*(quiet?1:Math.min(1,dt*6));ay+=(my-ay)*(quiet?1:1-Math.exp(-dt*7.5));
  if(Math.abs(target-ax)<.00015)ax=target;
  if(Math.abs(my-ay)<.00015)ay=my;
- const stillKey=[w,h,zoom,bearing,elevation,mx,my,view,detail,night,weather,zh,trackIndex,quiet,wire,tier,scanning,scanStart,reduced,dragging,desk.classList.contains('clean')].join('/');
+ const stillKey=[w,h,zoom,bearing,elevation,mx,my,view,detail,cabin,night,weather,zh,trackIndex,quiet,wire,tier,scanning,scanStart,reduced,dragging,desk.classList.contains('clean')].join('/');
  if(quiet&&stillKey===cachedKey&&wipeLife<=0&&now-stillAt>500&&Math.abs(ax-target)<.0001)return;
  if(stillKey!==cachedKey){stillAt=now;if(quiet)feedTime=-10000;}
  cachedKey=stillKey;
@@ -3056,7 +3086,7 @@ function frame(now,resize=false){
  gl.uniform2f(un("instrument"),1.46*snowBlend-.57*polarBlend+.019*Math.sin(clock*.63),-.13*(tuned-98)-vuL*.52+.016*Math.sin(clock*1.2));
  float("roof",roof);float('quality',reduced?.5:tier==='high'?1.5:1);
  gl.uniform2f(un('resolution'),cv.width,cv.height);
- const idKey=[...eye,...cam,yaw,weather,night,scanning,detail,wire,w,h].map(v=>typeof v==='number'?Math.round(v*3500):v).join('/');
+ const idKey=[...eye,...cam,yaw,weather,cabin,night,scanning,detail,wire,w,h].map(v=>typeof v==='number'?Math.round(v*3500):v).join('/');
  const updateMirror=mirrorKey!==idKey||now-mirrorTime>(reduced?142:47)||scanning||dim!==+night||snowBlend!==+(weather===1);
  if(updateMirror){mirrorKey=idKey;mirrorTime=now}
  for(let mirrorPass of updateMirror?[true,false]:[false]){
@@ -3066,7 +3096,7 @@ function frame(now,resize=false){
  float('mirrored',+mirrorPass);
  gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
  gl.uniform3fv(un('eye'),mirrorPass?[eye[0],-eye[1],eye[2]]:eye);gl.uniform3fv(un('cam'),mirrorPass?[cam[0],cam[1],-cam[2]]:cam);
- float('yaw',yaw);float('aspect',aspect);float('tm',clock);float('dark',dim);float('snow',snowBlend);float('aurora',polarBlend);float('dusk',sunset);float('scan',scanning?(quiet?28:((now-scanStart)*.025)%110):0);
+ float('yaw',yaw);float('aspect',aspect);float('tm',clock);float('dark',dim);float('cabinOn',+cabin);float('snow',snowBlend);float('aurora',polarBlend);float('dusk',sunset);float('scan',scanning?(quiet?28:((now-scanStart)*.025)%110):0);
  for(let {id,count,group,exterior} of batches){
  if(mirrorPass&&(!exterior||group===5)||group>=20&&dim>.66)continue;orientBatch(group);
  const polarity=mirrorPass?-1:1;
@@ -3109,9 +3139,6 @@ function frame(now,resize=false){
   if($('readout').textContent!==txt)$('readout').textContent=txt
  }
  if(mob)desk.querySelector('header').style.setProperty('--rail',Math.max(6,project([0,1.85+roof,.54])[1]-Math.min(24,Math.max(17,w*.044))-6)+'px');desk.querySelector('header').style.setProperty('--drift',Math.max(-3,Math.min(3,swellRig[0]*110))+'px');let [bx,by]=offshore(beacon);
- $('tower').classList.toggle('leftTag',bx>w*.75||(!mob&&bx<project([0,1.81+roof,.54])[0]&&bx>w*.26));
- $('tower').classList.toggle('lowTag',by<97&&h<620);$('tower').style.left=bx+'px';$('tower').style.top=by+'px';
- desk.style.setProperty('--u',Math.max(1,project([0,0,1.08])[2])+'px');
  ctx.clearRect(0,0,w,h);
  function glow(x,y,r,c){if(!(r>0)||r>1500)return;let a=ctx.createRadialGradient(x,y,0,x,y,r);a.addColorStop(0,c);a.addColorStop(.27,c.slice(0,7)+Math.floor(parseInt(c.slice(7),16)*.36).toString(16).padStart(2,'0'));a.addColorStop(1,c.slice(0,7)+'00');ctx.fillStyle=a;ctx.fillRect(x-r,y-r,2*r,2*r)}
  ctx.globalCompositeOperation='lighter';
@@ -3132,7 +3159,7 @@ function frame(now,resize=false){
    ctx.restore()
   }
  }
- let [lx,ly,ls]=project([0,1.81+roof,.54]);if(!detail)glow(lx,ly,.66*ls,night?'#ffa43a16':'#ffaf4c9a');let flash=quiet?.86:.31+.66*Math.pow(Math.max(0,Math.cos(clock*2.21)),8);
+ let [lx,ly,ls]=project([0,1.81+roof,.54]);if(!detail&&cabin)glow(lx,ly,.66*ls,'#ffaf4c9a');let flash=quiet?.86:.31+.66*Math.pow(Math.max(0,Math.cos(clock*2.21)),8);
  ctx.globalAlpha=flash;
  if(bx>=0&&bx<=w&&by>=0&&by<h){
   glow(bx,by,detail&&lastDetail===4?39:24,'#ff6200aa');glow(bx,by,6,'#fff6cbff')
@@ -3145,23 +3172,6 @@ function frame(now,resize=false){
   }
  }
  ctx.globalAlpha=1;
- if(scanning&&!detail){
-  const pins=[[-9.3,1.9,-26.95],[.32,.02,-14.56],[19,5.4,-42],[-5,5,-35]];
-  let j=0;
-  for(let node of $('scanLabels').children){
-   let [px,py]=offshore(pins[j]);
-   let sx=parseFloat(node.style.left)*w*.01,sy=parseFloat(node.style.top)*h*.01;
-   let y=sy+node.offsetHeight*.5;
-   px=Math.max(.135*w,Math.min(.865*w,px));
-   py=Math.min(h*.48,Math.max(h*.18,py));
-   ctx.lineWidth=.94;
-   ctx.strokeStyle=j===weather?'#ffb058c9':'#b5e6f9c4';
-   ctx.beginPath();ctx.moveTo(sx,y);ctx.lineTo(px+(px>sx?-14:14),py-12);ctx.lineTo(px,py);ctx.stroke();
-   ctx.beginPath();ctx.arc(px,py,3,0,Math.PI*2);ctx.stroke();
-   ctx.fillStyle=ctx.strokeStyle;ctx.fillRect(px-1,py-1,2,2);
-   j++
-  }
- }
  ctx.globalCompositeOperation='source-over';
  if(desk.classList.contains('boot')){desk.classList.remove('boot');window.stationReady=true}
 }
